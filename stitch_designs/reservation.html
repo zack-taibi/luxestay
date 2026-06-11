@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LuxeStay | Confirm Reservation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#410007",
+                    "surface-variant": "#32343d",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#c3c6d7",
+                    "surface-container-lowest": "#0c0e16",
+                    "inverse-primary": "#0053db",
+                    "surface-tint": "#b4c5ff",
+                    "secondary-container": "#96041d",
+                    "secondary-fixed": "#ffdad8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-high": "#282a32",
+                    "outline": "#8d90a0",
+                    "inverse-on-surface": "#2e3039",
+                    "on-primary": "#002a78",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#ff9e9c",
+                    "background": "#11131b",
+                    "on-secondary-fixed-variant": "#92001b",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline-variant": "#434655",
+                    "tertiary-container": "#bc4800",
+                    "surface-container-highest": "#32343d",
+                    "inverse-surface": "#e1e2ed",
+                    "secondary-fixed-dim": "#ffb3b0",
+                    "tertiary": "#ffb596",
+                    "on-secondary": "#680010",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#11131b",
+                    "on-primary-fixed": "#00174b",
+                    "on-background": "#e1e2ed",
+                    "on-tertiary": "#581e00",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1d1f27",
+                    "secondary": "#ffb3b0",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#11131b",
+                    "on-surface": "#e1e2ed",
+                    "on-error": "#690005",
+                    "primary": "#b4c5ff",
+                    "surface-container-low": "#191b23",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-bright": "#373942",
+                    "primary-container": "#2563eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #434655;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(29, 31, 39, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden min-h-screen pb-24 md:pb-0">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">Confirm Reservation</h1>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<span class="text-on-surface-variant font-label-md text-label-md cursor-pointer hover:text-primary transition-colors">Home</span>
+<span class="text-primary font-label-md text-label-md cursor-pointer">Bookings</span>
+<span class="text-on-surface-variant font-label-md text-label-md cursor-pointer hover:text-primary transition-colors">Favorites</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="mt-20 px-margin-mobile md:px-margin-desktop max-w-screen-xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xxl mb-xxl">
+<!-- Left Column: Details & Selection -->
+<div class="lg:col-span-7 space-y-xl">
+<!-- Hotel Summary Card -->
+<section class="bg-surface-container-low rounded-lg p-md lg:p-lg shadow-sm border border-outline-variant/20 flex flex-col md:flex-row gap-md">
+<div class="w-full md:w-48 h-32 rounded-DEFAULT overflow-hidden flex-shrink-0">
+<img alt="Luxe Villa Resort" class="w-full h-full object-cover" data-alt="A wide-angle professional photograph of a luxury boutique hotel villa at dusk. The building features sleek modern architecture with large glass windows reflecting a sunset over a calm infinity pool. Warm golden interior lighting contrasts beautifully with the deep blue twilight sky and tropical palm trees in the background, creating an inviting and exclusive atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjwB0MyFKU5bq4c8rqED_LmEygqSc_xD5k1yTl1slwVqHg29_JRIIEYMyvhtvbHHCJuAcVA3a-_Mtf5AkTnxrRpU1Z40DEXJ304rB5SOECby6OLnQ-iDTGgMCuNNteOu0twQPNYFBFlM3HDA_vLcpPb_pxwi2UKuTigXCeFwkxep0TkDpWf9SLAvIeIX_9eMvdCOOa52FSJygD8xl8qR8XUMoazXuA_UpHTiIJw4ncol8hP-PY93hTWwT9pvd8pStaPoyhu-nZihg"/>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md font-label-md text-on-surface">4.9 (124 reviews)</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Celestial Azure Villa</h2>
+<p class="text-on-surface-variant text-body-md">Malibu Coastline, California</p>
+<div class="mt-2 flex gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-caption font-medium rounded-sm">Ocean View</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-caption font-medium rounded-sm">Private Pool</span>
+</div>
+</div>
+</section>
+<!-- Calendar Section -->
+<section class="bg-surface-container-low rounded-lg p-md lg:p-lg border border-outline-variant/20">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Select Dates</h3>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high hover:bg-surface-container-highest transition-colors active:scale-90">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high hover:bg-surface-container-highest transition-colors active:scale-90">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Current Month -->
+<div>
+<p class="text-center font-bold mb-md text-on-surface">September 2024</p>
+<div class="calendar-grid text-center text-caption font-bold text-outline mb-sm uppercase tracking-widest">
+<div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+</div>
+<div class="calendar-grid text-center gap-y-1">
+<div class="py-2 text-outline-variant">28</div><div class="py-2 text-outline-variant">29</div><div class="py-2 text-outline-variant">30</div><div class="py-2 text-outline-variant">31</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">1</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">2</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">3</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">4</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">5</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">6</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">7</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">8</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">9</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">10</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">11</div>
+<!-- Selection Start -->
+<div class="py-2 bg-primary text-on-primary rounded-full font-bold relative z-10">12</div>
+<div class="py-2 bg-primary-container/30 text-primary-fixed-dim">13</div>
+<div class="py-2 bg-primary-container/30 text-primary-fixed-dim">14</div>
+<div class="py-2 bg-primary-container/30 text-primary-fixed-dim">15</div>
+<div class="py-2 bg-primary-container/30 text-primary-fixed-dim">16</div>
+<div class="py-2 bg-primary-container/30 text-primary-fixed-dim">17</div>
+<!-- Selection End -->
+<div class="py-2 bg-primary text-on-primary rounded-full font-bold relative z-10">18</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">19</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">20</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">21</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">22</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">23</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">24</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">25</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">26</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">27</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">28</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">29</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">30</div>
+</div>
+</div>
+<!-- Next Month (Mobile Hidden) -->
+<div class="hidden md:block">
+<p class="text-center font-bold mb-md text-on-surface">October 2024</p>
+<div class="calendar-grid text-center text-caption font-bold text-outline mb-sm uppercase tracking-widest">
+<div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+</div>
+<div class="calendar-grid text-center gap-y-1">
+<div class="py-2 text-outline-variant">.</div><div class="py-2 text-outline-variant">.</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">1</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">2</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">3</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">4</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">5</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">6</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">7</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">8</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">9</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">10</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">11</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">12</div>
+<div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">13</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">14</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">15</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">16</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">17</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">18</div><div class="py-2 hover:bg-surface-container-high cursor-pointer rounded-full">19</div>
+</div>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/20 flex flex-col sm:flex-row gap-lg justify-between">
+<div class="flex gap-4">
+<div class="space-y-1">
+<p class="text-caption text-on-surface-variant font-medium">CHECK-IN</p>
+<p class="text-body-md font-bold">Thu, Sep 12</p>
+</div>
+<div class="w-[1px] h-full bg-outline-variant/30"></div>
+<div class="space-y-1">
+<p class="text-caption text-on-surface-variant font-medium">CHECK-OUT</p>
+<p class="text-body-md font-bold">Wed, Sep 18</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">nights_stay</span>
+<span class="text-body-md font-bold">6 Nights selected</span>
+</div>
+</div>
+</section>
+<!-- Guest Count Section -->
+<section class="bg-surface-container-low rounded-lg p-md lg:p-lg border border-outline-variant/20 space-y-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Guests</h3>
+<div class="flex flex-col sm:flex-row gap-lg">
+<div class="flex-1 flex items-center justify-between p-md bg-surface-container-high rounded-DEFAULT border border-outline-variant/30">
+<div>
+<p class="font-bold text-on-surface">Adults</p>
+<p class="text-caption text-on-surface-variant">Ages 13 or above</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-outline-variant/20 active:scale-90 transition-all">-</button>
+<span class="text-body-lg font-bold w-4 text-center">2</span>
+<button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-outline-variant/20 active:scale-90 transition-all">+</button>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-between p-md bg-surface-container-high rounded-DEFAULT border border-outline-variant/30">
+<div>
+<p class="font-bold text-on-surface">Children</p>
+<p class="text-caption text-on-surface-variant">Ages 2-12</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-outline-variant/20 active:scale-90 transition-all">-</button>
+<span class="text-body-lg font-bold w-4 text-center">1</span>
+<button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-outline-variant/20 active:scale-90 transition-all">+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Price Summary & Confirmation -->
+<div class="lg:col-span-5">
+<div class="sticky top-24 space-y-lg">
+<div class="bg-surface-container-low rounded-lg p-md lg:p-lg border border-outline-variant/20 shadow-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg">Price Summary</h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant">$450 x 6 nights</span>
+<span class="font-bold">$2,700</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant">Cleaning fee</span>
+<span class="font-bold">$120</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant">LuxeStay service fee</span>
+<span class="font-bold">$345</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant">Occupancy taxes &amp; fees</span>
+<span class="font-bold">$215</span>
+</div>
+<div class="pt-md mt-md border-t border-outline-variant/50">
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-on-surface">Total</span>
+<span class="font-headline-md text-headline-md text-primary">$3,380</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-xl py-4 bg-secondary-container text-on-primary-container font-headline-md text-headline-md rounded-DEFAULT shadow-lg active:scale-[0.98] transition-all hover:brightness-110 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">verified</span>
+                        Confirm Reservation
+                    </button>
+<p class="text-center text-caption text-on-surface-variant mt-md">You won't be charged yet. Payment is due 48h before check-in.</p>
+</div>
+<!-- Policy Tip Card -->
+<div class="bg-tertiary-container/10 border border-tertiary/20 rounded-lg p-md flex gap-md">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<div class="space-y-1">
+<p class="font-bold text-on-surface">Free Cancellation</p>
+<p class="text-caption text-on-surface-variant leading-relaxed">Full refund for cancellations made within 48 hours of booking, if the check-in date is at least 14 days away.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Mobile Nav Cluster -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30 z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for button scale and hover states
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+
+        // Simple mock behavior for "Confirm"
+        const confirmBtn = document.querySelector('button.bg-secondary-container');
+        if(confirmBtn) {
+            confirmBtn.addEventListener('click', () => {
+                confirmBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+                setTimeout(() => {
+                    confirmBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Reservation Confirmed!';
+                    confirmBtn.classList.remove('bg-secondary-container');
+                    confirmBtn.classList.add('bg-green-600');
+                }, 1500);
+            });
+        }
+    </script>
+</body></html>

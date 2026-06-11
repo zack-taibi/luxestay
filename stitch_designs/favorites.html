@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#410007",
+                    "surface-variant": "#32343d",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#c3c6d7",
+                    "surface-container-lowest": "#0c0e16",
+                    "inverse-primary": "#0053db",
+                    "surface-tint": "#b4c5ff",
+                    "secondary-container": "#96041d",
+                    "secondary-fixed": "#ffdad8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-high": "#282a32",
+                    "outline": "#8d90a0",
+                    "inverse-on-surface": "#2e3039",
+                    "on-primary": "#002a78",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#ff9e9c",
+                    "background": "#11131b",
+                    "on-secondary-fixed-variant": "#92001b",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline-variant": "#434655",
+                    "tertiary-container": "#bc4800",
+                    "surface-container-highest": "#32343d",
+                    "inverse-surface": "#e1e2ed",
+                    "secondary-fixed-dim": "#ffb3b0",
+                    "tertiary": "#ffb596",
+                    "on-secondary": "#680010",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#11131b",
+                    "on-primary-fixed": "#00174b",
+                    "on-background": "#e1e2ed",
+                    "on-tertiary": "#581e00",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1d1f27",
+                    "secondary": "#ffb3b0",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#11131b",
+                    "on-surface": "#e1e2ed",
+                    "on-error": "#690005",
+                    "primary": "#b4c5ff",
+                    "surface-container-low": "#191b23",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-bright": "#373942",
+                    "primary-container": "#2563eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #11131b;
+            color: #e1e2ed;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-glass {
+            background: rgba(17, 19, 27, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top Navigation Anchor -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<span class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">LuxeStay</span>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full">search</button>
+<div class="hidden md:flex gap-lg items-center">
+<span class="font-label-md text-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Home</span>
+<span class="font-label-md text-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Bookings</span>
+<span class="font-label-md text-label-md text-primary bg-primary-container px-4 py-1 rounded-xl cursor-default">Favorites</span>
+<span class="font-label-md text-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Profile</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-24 px-margin-mobile max-w-screen-xl mx-auto">
+<!-- Header Section -->
+<header class="mb-xxl flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">My Favorites</h1>
+<p class="font-body-md text-text-on-surface-variant opacity-70">Curated stays saved for your next journey.</p>
+</div>
+<button class="hidden md:flex items-center gap-xs text-primary font-label-md text-label-md hover:underline decoration-2 underline-offset-4">
+                Clear all <span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+</button>
+</header>
+<!-- Favorites Grid (Populated State) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl" id="favorites-grid">
+<!-- Card 1 -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious infinity pool overlooking the crystal clear turquoise waters of the Maldives during a soft purple sunset. The architecture features clean white lines and minimalist wooden decks, embodying a premium and serene holiday atmosphere with soft, high-key lighting. The overall mood is aspirational and high-end travel luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPOqRMH_ngviRathKn4QvjDglJxFtSRFXlmHcRHWmnaqKHs6_8GBM2rUj7DqL8LTFj6denKhns2-BUG8DHrx21XkV8rd1qu1ADeXOyc55QbfXVwTq2spo0GBj7w9JG61TKe5yriQzxnmuZR5TIwmwxVsLPAN5l_XndlSJAFcsQ_I3_Il_syk8FCLOXN5gdLzB5ReM8AAfaaR_lAgVFi0xmqSZXwTMBTN67zQjfGfur-N3tfzz3_u5sZmucwQ-eq4wQZhyBeSMyfAA"/>
+<button class="absolute top-md right-md bg-white/10 backdrop-blur-md p-2 rounded-full text-secondary hover:scale-110 active:scale-95 transition-all" onclick="removeFavorite(this)">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-md left-md bg-surface-container-highest/60 backdrop-blur-sm px-3 py-1 rounded-full">
+<span class="font-label-md text-label-md text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span> 4.9
+                        </span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Azure Haven Resort</h3>
+<span class="font-headline-md text-headline-md text-primary">$450<span class="font-body-md text-label-md text-on-surface-variant">/night</span></span>
+</div>
+<p class="font-body-md text-label-md text-on-surface-variant mb-md">Maldives • Private Island</p>
+<div class="flex gap-sm flex-wrap">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-caption text-on-surface-variant">Free Wi-Fi</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-caption text-on-surface-variant">Infinity Pool</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern architectural cabin nestled in a snowy pine forest in the Swiss Alps. The large floor-to-ceiling windows reflect a warm interior glow against the cool blue tones of a twilight winter evening. The lighting is cozy and intimate, creating a feeling of reliable and warm luxury in a secluded, natural environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0HPqf9iYkYKxrh2APA4DVA-5rHwClgV0WJAB9aTujazURoTQbWd08VRE6jxsuskUOiNNb_9mgMYzBOFfOClAjCfVcTtuzOkZQpXw_LVnZBU9Kjj16MhemGFnzsR4Gw1TEQpiZpuwDZnWOn6l90qDrSX__2D2nBMKYf1y7-NowMP6s2Je32oulcC-o53Kufd2zmDQaGdAAloQZ5nV6BaAKed2WMqatiQcZUqHq9wI3TMl-dmookyKtRnw4aNYX9KJteLeII02LiNk"/>
+<button class="absolute top-md right-md bg-white/10 backdrop-blur-md p-2 rounded-full text-secondary hover:scale-110 transition-all" onclick="removeFavorite(this)">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-md left-md bg-surface-container-highest/60 backdrop-blur-sm px-3 py-1 rounded-full">
+<span class="font-label-md text-label-md text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span> 4.8
+                        </span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Alpine Glass Lodge</h3>
+<span class="font-headline-md text-headline-md text-primary">$320<span class="font-body-md text-label-md text-on-surface-variant">/night</span></span>
+</div>
+<p class="font-body-md text-label-md text-on-surface-variant mb-md">Zermatt, Switzerland</p>
+<div class="flex gap-sm flex-wrap">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-caption text-on-surface-variant">Fireplace</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-caption text-on-surface-variant">Spa Access</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An ultra-modern urban penthouse balcony overlooking the illuminated Tokyo skyline at night. The foreground features sleek black metal furniture and a small manicured bonsai tree. The lighting is sophisticated and atmospheric, using cool city glows and warm interior accent lights to evoke a sense of efficient, high-end corporate modern design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDngEvKm49DhIojn3YfnS5hSMgpUxv-s6V_fhgxACfxANvIbnuH0PhPNadodoblQK5HTE-uShgoAEwh-i0CfiFFB4-c7QqSk4JfJP6EGb3Pp9CnFoHsvlgCju6XauHakV-8nXWkXH2D6RiwWnm-ljQVpzNapdOnJuk-g5boPxDrGOYU6TLJOzx-r_uNGykaljbKIDSLdzvSUqNSFLC1isC6AVXvrt20thkp-NHnZfk6ycisF8CpAWpcq4jZT-YvtXxd2m22DakrobE"/>
+<button class="absolute top-md right-md bg-white/10 backdrop-blur-md p-2 rounded-full text-secondary hover:scale-110 transition-all" onclick="removeFavorite(this)">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-md left-md bg-surface-container-highest/60 backdrop-blur-sm px-3 py-1 rounded-full">
+<span class="font-label-md text-label-md text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span> 5.0
+                        </span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Neo-Tokyo Suites</h3>
+<span class="font-headline-md text-headline-md text-primary">$680<span class="font-body-md text-label-md text-on-surface-variant">/night</span></span>
+</div>
+<p class="font-body-md text-label-md text-on-surface-variant mb-md">Shinjuku, Japan</p>
+<div class="flex gap-sm flex-wrap">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-caption text-on-surface-variant">City View</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-caption text-on-surface-variant">Concierge</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by Default) -->
+<div class="hidden flex-col items-center justify-center py-xxl text-center" id="empty-state">
+<div class="w-64 h-64 mb-xl opacity-20 relative">
+<span class="material-symbols-outlined text-[160px] text-primary-fixed-dim block animate-pulse">heart_broken</span>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-32 h-32 bg-primary-container/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-md text-on-surface mb-sm">No favorites yet</h2>
+<p class="font-body-md text-on-surface-variant max-w-sm mb-xl">Start exploring the world and tap the heart icon to save the places you love most.</p>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-xl py-md rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                Explore Destinations
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-md text-[10px]">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-md text-[10px]">Favorites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        function removeFavorite(btn) {
+            const card = btn.closest('.group');
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                card.remove();
+                checkEmptyState();
+            }, 300);
+        }
+
+        function checkEmptyState() {
+            const grid = document.getElementById('favorites-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (grid.children.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            }
+        }
+    </script>
+</body></html>

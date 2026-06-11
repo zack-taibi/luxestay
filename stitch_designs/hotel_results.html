@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#410007",
+                    "surface-variant": "#32343d",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#c3c6d7",
+                    "surface-container-lowest": "#0c0e16",
+                    "inverse-primary": "#0053db",
+                    "surface-tint": "#b4c5ff",
+                    "secondary-container": "#96041d",
+                    "secondary-fixed": "#ffdad8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-high": "#282a32",
+                    "outline": "#8d90a0",
+                    "inverse-on-surface": "#2e3039",
+                    "on-primary": "#002a78",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#ff9e9c",
+                    "background": "#11131b",
+                    "on-secondary-fixed-variant": "#92001b",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline-variant": "#434655",
+                    "tertiary-container": "#bc4800",
+                    "surface-container-highest": "#32343d",
+                    "inverse-surface": "#e1e2ed",
+                    "secondary-fixed-dim": "#ffb3b0",
+                    "tertiary": "#ffb596",
+                    "on-secondary": "#680010",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#11131b",
+                    "on-primary-fixed": "#00174b",
+                    "on-background": "#e1e2ed",
+                    "on-tertiary": "#581e00",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1d1f27",
+                    "secondary": "#ffb3b0",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#11131b",
+                    "on-surface": "#e1e2ed",
+                    "on-error": "#690005",
+                    "primary": "#b4c5ff",
+                    "surface-container-low": "#191b23",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-bright": "#373942",
+                    "primary-container": "#2563eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #11131b;
+            color: #e1e2ed;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-200">
+                    arrow_back
+                </button>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">London, UK</span>
+<span class="font-caption text-caption text-on-surface-variant">Aug 12 - Aug 18 • 2 Guests</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<button class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-4 py-1">Home</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim px-4 py-1 transition-all">Bookings</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim px-4 py-1 transition-all">Favorites</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim px-4 py-1 transition-all">Profile</button>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim p-2 rounded-full active:scale-95 transition-transform">search</button>
+</div>
+</header>
+<main class="pt-20 pb-24 md:pb-8 max-w-screen-xl mx-auto px-margin-mobile">
+<!-- Filter Bar -->
+<section class="mb-xl sticky top-16 z-40 bg-background pt-sm pb-md">
+<div class="flex gap-sm overflow-x-auto hide-scrollbar py-2">
+<button class="flex items-center gap-xs px-md py-sm bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md whitespace-nowrap shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+                    Filters
+                </button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface rounded-full font-label-md text-label-md border border-outline-variant/30 whitespace-nowrap active:scale-95 transition-all">
+                    Price: Low to High
+                    <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface rounded-full font-label-md text-label-md border border-outline-variant/30 whitespace-nowrap active:scale-95 transition-all">
+                    Star Rating
+                    <span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface rounded-full font-label-md text-label-md border border-outline-variant/30 whitespace-nowrap active:scale-95 transition-all">
+                    Distance
+                    <span class="material-symbols-outlined text-[18px]">location_on</span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface rounded-full font-label-md text-label-md border border-outline-variant/30 whitespace-nowrap active:scale-95 transition-all">
+                    Free Cancellation
+                </button>
+</div>
+<div class="mt-md flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md font-bold tracking-tight">128 properties found</h2>
+<div class="flex gap-xs">
+<button class="material-symbols-outlined p-2 bg-surface-container-low rounded-lg text-primary">view_list</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:text-primary transition-colors">grid_view</button>
+</div>
+</div>
+</section>
+<!-- Property List -->
+<div class="space-y-xl">
+<!-- Property Card 1 -->
+<article class="group bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row">
+<div class="relative w-full md:w-80 h-56 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious modern hotel exterior featuring a glowing infinity pool at twilight. The architecture uses clean lines, glass walls, and warm ambient lighting against a deep blue evening sky. The setting is high-end and serene, with a sophisticated color palette of charcoal, gold, and sapphire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8nxy2WdTgBOBOBce5Wrnetj5hk7AOg5YL5FNsGSCsGwnnvTFW2CV1boo58qI2DqtcvTuIQvbkBKFupd2x3qOlY24ofaimiVo5v1HnhGN5bwMHKbzuZlKyrmOOYa2Vnv5WbHleV3LBUwAUS3bLkR_tY_I9e_iaJVG42pTgBVqCu-yPutSqpL1s7MAEiazv0dcJ0T5DGCOw-PX_a-X8H83kBTGXEpYH0mg14TTInJdVPyRpzoUbTqD_EjDZ1xmMXz49hjubApNns_8"/>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface/60 backdrop-blur-md text-white hover:bg-secondary-container transition-colors active:scale-90" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined transition-all">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 bg-primary px-3 py-1 rounded-full text-on-primary font-label-md text-label-md">
+                        Best Value
+                    </div>
+</div>
+<div class="flex-1 p-lg flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface group-hover:text-primary transition-colors">The Royal Westminster Palace</h3>
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold">4.9</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Westminster, London • 0.4 miles from center
+                        </p>
+<div class="flex flex-wrap gap-sm mb-md">
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Free Wi-Fi</span>
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Pool</span>
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Breakfast Included</span>
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Fitness Center</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption line-through text-on-surface-variant">£420 per night</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-secondary">£345</span>
+<span class="font-caption text-caption text-on-surface-variant">/ night</span>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary px-xl py-md rounded-full font-label-md text-label-md font-bold hover:brightness-110 active:scale-95 transition-all">Book Now</button>
+</div>
+</div>
+</article>
+<!-- Property Card 2 -->
+<article class="group bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row">
+<div class="relative w-full md:w-80 h-56 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An elegant boutique hotel suite with a large window overlooking the London skyline. The interior is decorated in soft creams, royal blues, and rich wooden textures. Sunlight streams through the glass, creating a bright and inviting atmosphere that feels premium and private." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvMzMKqiQoglHpKbVOaTtZEqeSqfJRakkL98qjxtsqyYritzDpyxZnUp-ZPUKCBq6i6m2uumHb0-Men8av6KJb6aWjR8tWZkZae44LVYCsg87NktDi6YSMZoTSQbPrVfZYR9ZvlYt2bgaTHdE62YkUNdTu7HEHsyyjFhYMZ0pPHGtIwfZjCuXxuU3kVZ3oqU3R7HFJ2yTLvEjESpL4tdHuZZ1GZtdCOHx7G2biibu1w234qWuMqA3e5QyCe0LrC1ljOYXNsiFKv9A"/>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface/60 backdrop-blur-md text-white hover:bg-secondary-container transition-colors active:scale-90" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined transition-all">favorite</span>
+</button>
+</div>
+<div class="flex-1 p-lg flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface group-hover:text-primary transition-colors">Skyline View Boutique</h3>
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold">4.7</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            South Bank, London • 1.2 miles from center
+                        </p>
+<div class="flex flex-wrap gap-sm mb-md">
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">City View</span>
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Mini Bar</span>
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">24/7 Service</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">£289</span>
+<span class="font-caption text-caption text-on-surface-variant">/ night</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md font-bold hover:brightness-110 active:scale-95 transition-all">Select Room</button>
+</div>
+</div>
+</article>
+<!-- Property Card 3 -->
+<article class="group bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row">
+<div class="relative w-full md:w-80 h-56 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A high-end urban hotel lobby with a grand spiral staircase and minimalist designer furniture. The flooring is polished marble reflecting soft, warm light. The aesthetic is corporate modern with deep architectural shadows and a focus on efficiency and clean design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfY6dbI7uuJDsB_3pwLVhwuqHX4ElW7XojVVPKvNIYQfNHcwuEGjXlo3Q6PtPdqT2-ZTv7pZMa060iGB6DgnIxvR8tCCgJ9ihIf3DIiCOP9MPwXM5Yi0avV3MkSMfusDxOYjuGnHa1Q8_IylQFVjN7t-e3v8vbu2b9E46N1IAcn8DOUPs0MkJkEZrgl-zoJr_J0yM-X9Pk6t1kQj5VwDk21JA5fVkWgMN4TGyDWCRK1ZfR-qoO58RVOqwNGJowosxfbOjRGhLkTs0"/>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface/60 backdrop-blur-md text-white hover:bg-secondary-container transition-colors active:scale-90" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined transition-all">favorite</span>
+</button>
+</div>
+<div class="flex-1 p-lg flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface group-hover:text-primary transition-colors">The Modernist Suites</h3>
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold">4.8</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Covent Garden, London • 0.2 miles from center
+                        </p>
+<div class="flex flex-wrap gap-sm mb-md">
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Spa &amp; Sauna</span>
+<span class="px-sm py-xs bg-surface-container-high rounded text-caption font-caption text-on-surface-variant">Gourmet Dining</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-error">Only 2 rooms left!</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">£512</span>
+<span class="font-caption text-caption text-on-surface-variant">/ night</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md font-bold hover:brightness-110 active:scale-95 transition-all">View Deals</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<nav class="mt-xxl mb-xxl flex justify-center items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors active:scale-90">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors active:scale-90">3</button>
+<span class="text-on-surface-variant px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors active:scale-90">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl flex justify-around items-center px-4 pb-4 pt-2 z-50 rounded-t-lg shadow-[0_-4px_12px_rgba(0,0,0,0.04)] border-t border-outline-variant/30">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function toggleFavorite(btn) {
+            const icon = btn.querySelector('.material-symbols-outlined');
+            const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+            
+            if (isFilled) {
+                icon.style.fontVariationSettings = "'FILL' 0";
+                btn.classList.remove('bg-secondary-container');
+                btn.classList.add('bg-surface/60');
+            } else {
+                icon.style.fontVariationSettings = "'FILL' 1";
+                btn.classList.remove('bg-surface/60');
+                btn.classList.add('bg-secondary-container');
+            }
+        }
+
+        // Parallax effect for cards on scroll
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('article');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const shift = (window.innerHeight - rect.top) * 0.05;
+                    card.style.transform = `translateY(${Math.max(0, 10 - shift)}px)`;
+                }
+            });
+        });
+    </script>
+</body></html>

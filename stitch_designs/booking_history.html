@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#410007",
+                        "surface-variant": "#32343d",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-tertiary-container": "#ffede6",
+                        "on-surface-variant": "#c3c6d7",
+                        "surface-container-lowest": "#0c0e16",
+                        "inverse-primary": "#0053db",
+                        "surface-tint": "#b4c5ff",
+                        "secondary-container": "#96041d",
+                        "secondary-fixed": "#ffdad8",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-high": "#282a32",
+                        "outline": "#8d90a0",
+                        "inverse-on-surface": "#2e3039",
+                        "on-primary": "#002a78",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#ff9e9c",
+                        "background": "#11131b",
+                        "on-secondary-fixed-variant": "#92001b",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "outline-variant": "#434655",
+                        "tertiary-container": "#bc4800",
+                        "surface-container-highest": "#32343d",
+                        "inverse-surface": "#e1e2ed",
+                        "secondary-fixed-dim": "#ffb3b0",
+                        "tertiary": "#ffb596",
+                        "on-secondary": "#680010",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#11131b",
+                        "on-primary-fixed": "#00174b",
+                        "on-background": "#e1e2ed",
+                        "on-tertiary": "#581e00",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#1d1f27",
+                        "secondary": "#ffb3b0",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#11131b",
+                        "on-surface": "#e1e2ed",
+                        "on-error": "#690005",
+                        "primary": "#b4c5ff",
+                        "surface-container-low": "#191b23",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-bright": "#373942",
+                        "primary-container": "#2563eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "20px",
+                        "md": "16px",
+                        "base": "8px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-high p-2 rounded-full transition-colors active:scale-95">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim font-bold tracking-tight">Bookings</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high p-2 rounded-full transition-colors active:scale-95" data-icon="filter_list">filter_list</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-margin-mobile max-w-screen-xl mx-auto">
+<!-- Segmented Control -->
+<div class="bg-surface-container-low dark:bg-surface-container-high rounded-full p-1 flex mb-xl max-w-md mx-auto">
+<button class="flex-1 py-2 rounded-full font-label-md text-label-md transition-all duration-300 bg-primary-container text-on-primary-container shadow-sm" id="btn-upcoming" onclick="toggleSegment('upcoming')">
+                Upcoming
+            </button>
+<button class="flex-1 py-2 rounded-full font-label-md text-label-md transition-all duration-300 text-on-surface-variant" id="btn-past" onclick="toggleSegment('past')">
+                Past
+            </button>
+</div>
+<!-- Upcoming Bookings List -->
+<div class="space-y-lg block" id="segment-upcoming">
+<!-- Confirmed Card 1 -->
+<div class="bg-surface-container rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group border border-outline-variant/10">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 aspect-video md:aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxury contemporary resort exterior with a crystalline infinity pool reflecting a warm sunset sky. The architecture features clean white lines, large glass windows, and lush tropical greenery. The lighting is golden and high-key, emphasizing a premium and serene vacation atmosphere consistent with a royal blue and coral brand palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7B26Z4pngUD3vztbx7mM7-9J5sCj-sg0fQEutcM9Lm6G3cpqzwPoPGFkFalZZLIckSOiReiAwGyqJnOFetqikeSfZHeA7hNgQrBDOQbGsI0hmAHSTbJsWMMmA3p2nCaPPCsHa8wHPnAo-Z7quRDEc20889L81JLhClq_0SFiXMPpGmCx6-a8v1Y6wo-9R-7BLxzxk_8Sg8l-Ds1ZfjdKOVStm7_-OF_EuHZ8O20RXBJlUjOjz7-MuO1H84bsntqMKCNp0qSnQrcw"/>
+<div class="absolute top-4 left-4 bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-md text-[10px] uppercase tracking-wider">
+                            Confirmed
+                        </div>
+</div>
+<div class="p-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">The Azure Sanctuary</h3>
+<span class="font-headline-md text-headline-md text-primary">$1,240</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Santorini, Greece
+                            </p>
+<div class="grid grid-cols-2 gap-md bg-surface-container-low p-md rounded-xl">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Check-in</p>
+<p class="font-label-md text-label-md text-on-surface">Oct 12, 2024</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Check-out</p>
+<p class="font-label-md text-label-md text-on-surface">Oct 15, 2024</p>
+</div>
+</div>
+</div>
+<div class="mt-lg flex gap-md">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full active:scale-95 transition-transform">View Details</button>
+<button class="p-3 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Confirmed Card 2 -->
+<div class="bg-surface-container rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group border border-outline-variant/10">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 aspect-video md:aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A grand historical hotel lobby with ornate chandeliers, marble floors, and velvet furniture in shades of royal blue. The scene is captured with soft cinematic lighting, creating a high-end and invitation feel. The deep shadows and warm highlights evoke a sense of professional corporate modern luxury and timeless elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Rnxu43jiN5CL9OWMsoGF4OVLsB2Qm7MdJl-LH0undZb1qEbWA29_4PvrRqdXDi-Rd4FFogJOA_Cq87pukDttkOLPf9XJNDVyDe0PhRPHc1Skd_lRkuN93qW6AC8iKeVVTFhv4_ioftkCuBWmEqkO5HjnepQAVB_3Go6gr2rNk5TXGGxC-oifUOgdpqskEs4V2uKP7Y-UX6OVmOk-uHQfIFLHhgqP9rb47GSHcck9Zb7a72zyepZGwQQBORr9ABZ1yKOJmUQ3M8o"/>
+<div class="absolute top-4 left-4 bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-md text-[10px] uppercase tracking-wider">
+                            Confirmed
+                        </div>
+</div>
+<div class="p-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Regency Grand Plaza</h3>
+<span class="font-headline-md text-headline-md text-primary">$890</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">location_on</span> London, UK
+                            </p>
+<div class="grid grid-cols-2 gap-md bg-surface-container-low p-md rounded-xl">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Check-in</p>
+<p class="font-label-md text-label-md text-on-surface">Nov 04, 2024</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Check-out</p>
+<p class="font-label-md text-label-md text-on-surface">Nov 06, 2024</p>
+</div>
+</div>
+</div>
+<div class="mt-lg flex gap-md">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full active:scale-95 transition-transform">View Details</button>
+<button class="p-3 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Past Bookings List -->
+<div class="space-y-lg hidden" id="segment-past">
+<!-- Completed Card 1 -->
+<div class="bg-surface-container/50 rounded-lg overflow-hidden shadow-sm group grayscale hover:grayscale-0 transition-all duration-500 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 aspect-video md:aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A minimalist beachfront villa with light wood accents and a private deck overlooking a calm turquoise ocean. The lighting is diffused and soft, creating a tranquil and relaxing mood. The design is airy and spacious, reflecting the minimalist influences of the brand and emphasizing high-quality coastal imagery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuCsbUOKG_AhADrxNBvwFwn7i43HAi09cXfx6yeb6-bE51LSr4piFQY32FtXEEKLn9cVv7a3u0W2pK-f7qVYRJB0fSqMI05ng4oOYBVgdYfoAXxapCMjeHz2C778mRHFYoBDTUI3Uw05kTUj7kSmjSt41zrYna1VAr5R2ixk4oTpVfgPDV9b7kiEvtozbiOkq16m0_6S8sfQlR8i-dGhdA-3umPFk-mwBd104eRyjUQDUArUZcdsezAAeH3R9XMYJGKjNccsReuig"/>
+<div class="absolute top-4 left-4 bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-md text-[10px] uppercase tracking-wider">
+                            Completed
+                        </div>
+</div>
+<div class="p-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs opacity-80">
+<h3 class="font-headline-md text-headline-md text-on-surface">Coastal Drift Villa</h3>
+<span class="font-headline-md text-headline-md text-on-surface-variant">$2,400</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Bali, Indonesia
+                            </p>
+<div class="grid grid-cols-2 gap-md bg-surface-container-low/50 p-md rounded-xl">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Stayed</p>
+<p class="font-label-md text-label-md text-on-surface">Aug 12 - 20, 2024</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Rating</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">5.0</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-lg flex gap-md">
+<button class="flex-1 border border-primary text-primary font-label-md text-label-md py-3 rounded-full hover:bg-primary/5 transition-colors active:scale-95">Book Again</button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant font-label-md text-label-md py-3 rounded-full active:scale-95">Leave Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Completed Card 2 -->
+<div class="bg-surface-container/50 rounded-lg overflow-hidden shadow-sm group grayscale hover:grayscale-0 transition-all duration-500 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 aspect-video md:aspect-square overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A modern alpine lodge interior with a warm stone fireplace and floor-to-ceiling windows looking out onto snowy mountains. The furniture is high-end leather and dark wood, illuminated by the cozy orange glow of the fire. The atmosphere is inviting and premium, using generous white space and mathematical order in its layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ4W6oz5jWsoEZDVE4ouuruM_T-TfuyX-qFhY95_5w4madjXbgYxBYrGVKG2KDB1CJZaB1J4IGMoVV4aNIz8VxhEvwIQ6bWmVczgTOJQWNxxuVrAVfttTgjqBhdzTasrdLMY_T66g6-BSFHq5AztddUC-HCUIDBuxppfJTEUmcm3JtkJCfRWP5r6Q5XJ7ws8vJMxzJwrlTTRyLyxKTCNg3zl9Z9ze2vXgAXHNNCWyKb94ivVi0h3Kgl27gbmW-Jd_E5L44E6RbxWY"/>
+<div class="absolute top-4 left-4 bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-md text-[10px] uppercase tracking-wider">
+                            Completed
+                        </div>
+</div>
+<div class="p-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs opacity-80">
+<h3 class="font-headline-md text-headline-md text-on-surface">Snow Peak Lodge</h3>
+<span class="font-headline-md text-headline-md text-on-surface-variant">$1,150</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Aspen, Colorado
+                            </p>
+<div class="grid grid-cols-2 gap-md bg-surface-container-low/50 p-md rounded-xl">
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Stayed</p>
+<p class="font-label-md text-label-md text-on-surface">Jan 05 - 10, 2024</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-tighter">Rating</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.8</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-lg flex gap-md">
+<button class="flex-1 border border-primary text-primary font-label-md text-label-md py-3 rounded-full hover:bg-primary/5 transition-colors active:scale-95">Book Again</button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant font-label-md text-label-md py-3 rounded-full active:scale-95">Review Sent</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl rounded-t-lg shadow-[0_-4px_12px_rgba(0,0,0,0.04)] border-t border-outline-variant/30">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Bookings (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event_note" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<!-- Favorites -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        function toggleSegment(target) {
+            const upcomingBtn = document.getElementById('btn-upcoming');
+            const pastBtn = document.getElementById('btn-past');
+            const upcomingSection = document.getElementById('segment-upcoming');
+            const pastSection = document.getElementById('segment-past');
+
+            if (target === 'upcoming') {
+                upcomingBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                upcomingBtn.classList.remove('text-on-surface-variant');
+                pastBtn.classList.add('text-on-surface-variant');
+                pastBtn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                
+                upcomingSection.classList.remove('hidden');
+                upcomingSection.classList.add('block');
+                pastSection.classList.add('hidden');
+                pastSection.classList.remove('block');
+            } else {
+                pastBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                pastBtn.classList.remove('text-on-surface-variant');
+                upcomingBtn.classList.add('text-on-surface-variant');
+                upcomingBtn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+
+                pastSection.classList.remove('hidden');
+                pastSection.classList.add('block');
+                upcomingSection.classList.add('hidden');
+                upcomingSection.classList.remove('block');
+            }
+            
+            // Subtle vibration feedback for mobile
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+    </script>
+</body></html>

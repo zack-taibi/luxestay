@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#410007",
+                    "surface-variant": "#32343d",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-container": "#ffede6",
+                    "on-surface-variant": "#c3c6d7",
+                    "surface-container-lowest": "#0c0e16",
+                    "inverse-primary": "#0053db",
+                    "surface-tint": "#b4c5ff",
+                    "secondary-container": "#96041d",
+                    "secondary-fixed": "#ffdad8",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-high": "#282a32",
+                    "outline": "#8d90a0",
+                    "inverse-on-surface": "#2e3039",
+                    "on-primary": "#002a78",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#ff9e9c",
+                    "background": "#11131b",
+                    "on-secondary-fixed-variant": "#92001b",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline-variant": "#434655",
+                    "tertiary-container": "#bc4800",
+                    "surface-container-highest": "#32343d",
+                    "inverse-surface": "#e1e2ed",
+                    "secondary-fixed-dim": "#ffb3b0",
+                    "tertiary": "#ffb596",
+                    "on-secondary": "#680010",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#11131b",
+                    "on-primary-fixed": "#00174b",
+                    "on-background": "#e1e2ed",
+                    "on-tertiary": "#581e00",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1d1f27",
+                    "secondary": "#ffb3b0",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#11131b",
+                    "on-surface": "#e1e2ed",
+                    "on-error": "#690005",
+                    "primary": "#b4c5ff",
+                    "surface-container-low": "#191b23",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-bright": "#373942",
+                    "primary-container": "#2563eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-dot { background-color: white !important; width: 24px !important; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30">
+<!-- Top AppBar (From Shared Components) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors active:scale-95" onclick="history.back()">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">LuxeStay</h1>
+<div class="flex gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pb-32">
+<!-- Hero Gallery Slider -->
+<section class="relative h-[442px] md:h-[618px] w-full overflow-hidden">
+<div class="flex h-full transition-transform duration-700 ease-out" id="slider">
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover" data-alt="A wide-angle shot of a luxurious modern hotel infinity pool overlooking a sunset sea. The architecture features clean white lines and glass balustrades. Soft golden hour light reflects off the water surface, creating a serene and premium atmosphere. The sky is a gradient of deep orange and soft violet, emphasizing a high-end corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe9c0Kcy7uEBWbgKBLpUzDOdLcrSCi5hweObfT-Bz_rP0tyO1Gu6yOhIN5VNr_7ETrOkHqRBRlRWyuxf4KXBWRjvZ8xJQC1UpNPZqUTj4rqSo_qmFdVjDoXiw9GHzSPoPrFWDALenHa_g_q0q4M4ja0gs7JVk_B5d2zAoQ0nTREh5IC1Y-5OT2atf7rfuECsV82bO2jj0rzB2EFcEK7C2sBCt3Nd9Xmmu3Msgb68KZ8qd_BkFVSbAu2pOKNHsrOdPFqOdmh0gNElY"/>
+</div>
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover" data-alt="A high-end hotel suite interior featuring floor-to-ceiling windows with a mountain view. The furniture is minimalist and elegant with neutral gray and wood tones. Subtle blue ambient lighting complements the natural daylight. The image has a professional, airy feel with deep depth of field, focusing on a plush king-sized bed with crisp white linens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3Qac8oNqBxDDIAXV9lfW0QK_F9BDSdHg5eTnx2m3mMX0eReHgQFYia7JT9io3cpBkepFMp6psoZIIylh_zQGGq7cDqO11WSanSShxoONaAzRYwC2YO9AzDisysS25B06pLgg4nRKVYCjrb3oWRt2ABZ2BwELKK63VoOuho6G34e7c4H-xatRmDwo7zVk7WiznBj8eq6Q56IhXSxKzsrW98l7jxAEwBEwZ8iONGlbEWG2I5Mw7Ikv1CMJ3GYLy5hYXCL7mJvsvt6w"/>
+</div>
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover" data-alt="An upscale hotel bathroom with dark marble surfaces and a freestanding ceramic tub. Polished chrome fixtures catch the soft, warm light from recessed ceiling lamps. A large mirror reflects a minimalist aesthetic. The mood is sophisticated and spa-like, utilizing the dark-mode palette of charcoal, silver, and soft white highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn0OlKvrTyuPnAP_dB460RXweE9tredyqBngskNNkCNSoDTZEPJEJI7gRv5Ga_1hndMEdqd8HyFIiNOYGXUT_rdvk25WOu3ThsyUoW55_BcDH1A9FPHq68b6iAFPrGH7k4s0ZPrvgPbbIdbLp8EJe0SG9_Q0oKpcPygPSIUXDIJmitEJ28H8Fl9JfVCNMYEdy5CxZNnznFTFy-B7Y7AxESth7LtzBVQp7_cePvf30CInJChNR3RTO5pd7R2N5qxKXJ21nLtcRdhHY"/>
+</div>
+</div>
+<!-- Slider Controls -->
+<div class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10">
+<button class="w-2 h-2 rounded-full bg-white/40 active-dot transition-all duration-300" onclick="scrollToSlide(0)"></button>
+<button class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" onclick="scrollToSlide(1)"></button>
+<button class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" onclick="scrollToSlide(2)"></button>
+</div>
+<!-- Image Count Badge -->
+<div class="absolute bottom-6 right-margin-mobile bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-white font-label-md text-label-md border border-white/10">
+                1 / 3
+            </div>
+</section>
+<!-- Content Shell -->
+<div class="max-w-screen-xl mx-auto px-margin-mobile -mt-8 relative z-20">
+<!-- Header Card -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-lg shadow-xl">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-md">
+<div>
+<div class="flex items-center gap-xs mb-xs">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md ml-sm">5.0 (428 reviews)</span>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight mb-xs">Aurelia Grand Resort &amp; Spa</h2>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<address class="not-italic font-body-md text-body-md">Porto Cervo, Sardinia, Italy</address>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="map">map</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Content Grid -->
+<div class="mt-xxl grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Left Column: Description & Amenities -->
+<div class="lg:col-span-2 space-y-xxl">
+<!-- Description -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Description</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            Nestled along the pristine coastline of Costa Smeralda, Aurelia Grand Resort offers an unparalleled blend of Mediterranean charm and modern sophistication. Each suite features panoramic ocean views, private terraces, and bespoke Italian furnishings. Experience world-class dining at our Michelin-starred restaurant or rejuvenate in our 20,000 sq ft holistic sanctuary.
+                        </p>
+<button class="mt-md text-primary font-label-md text-label-md flex items-center gap-xs hover:underline">
+                            Read more
+                            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</section>
+<!-- Amenities -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Amenities</h3>
+<button class="text-primary font-label-md text-label-md">View all</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg p-md flex flex-col items-center justify-center gap-sm text-center">
+<span class="material-symbols-outlined text-primary text-[32px]">wifi</span>
+<span class="font-label-md text-label-md text-on-surface">Free Wi-Fi</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg p-md flex flex-col items-center justify-center gap-sm text-center">
+<span class="material-symbols-outlined text-primary text-[32px]">pool</span>
+<span class="font-label-md text-label-md text-on-surface">Infinity Pool</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg p-md flex flex-col items-center justify-center gap-sm text-center">
+<span class="material-symbols-outlined text-primary text-[32px]">fitness_center</span>
+<span class="font-label-md text-label-md text-on-surface">Gym</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg p-md flex flex-col items-center justify-center gap-sm text-center">
+<span class="material-symbols-outlined text-primary text-[32px]">spa</span>
+<span class="font-label-md text-label-md text-on-surface">Luxury Spa</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Reviews & Location Preview -->
+<div class="space-y-xxl">
+<!-- Reviews Summary -->
+<section class="bg-surface-container-high rounded-lg p-lg border border-outline-variant/30">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Reviews</h3>
+<span class="text-primary font-bold text-headline-md">5.0</span>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close-up portrait of a professional male traveler in his 30s. He has a warm smile and is wearing a crisp white shirt. The background is a soft-focus luxury hotel lobby with warm, inviting lighting. Corporate professional style with sharp detail and natural skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW6Ut54qnnCR9wxPiw6qaBKmYoLvzU2cbF2TwQ2RaaHeOZZXXR69LHxMk9sVQXli25CH66gJlXN_APZVg6GC8ykkMTCR-CAaYQIDlLZMr5IJhD5CRtDP8eIydH_K51sYsEYOj788gyYumBWP9TFx2sMTNVW9c-tNX_12YIsy-1Cdz7lR46k9GHX2O11buM9QrkWI0eiDQnJaGVz2oaCPo5Ud0hNG38jzG_WlueQGfM8n1ip1XRl89UKnwpyUdba--n-psKUuOvVFc"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Marcus Thorne</p>
+<p class="text-[12px] text-on-surface-variant">Stayed: Aug 2023</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"The concierge service was impeccable. Every detail from arrival to departure was handled with absolute precision. Truly a 5-star experience."</p>
+</div>
+<button class="w-full mt-lg py-md border border-outline rounded-full text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors">
+                            Read 428 Reviews
+                        </button>
+</section>
+<!-- Map Preview -->
+<section class="rounded-lg overflow-hidden border border-outline-variant/30 h-48 relative group">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10 flex items-center justify-center">
+<button class="bg-surface/90 backdrop-blur-md px-4 py-2 rounded-full text-primary font-label-md text-label-md shadow-lg">Open Map</button>
+</div>
+<img class="w-full h-full object-cover" data-alt="A stylized aerial view of a coastal luxury map. The image is rendered with deep ocean blues and vibrant turquoise waters. The land is shown with minimalist architectural icons. The style is clean, modern, and high-contrast, designed to look like a premium digital interface map component." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqLSd5gDvlKLJUMKLxOQDA4Vhu_z0lNm7wltF-iN2pZ2v-oFFSoP4-52-RG2rp0IgdKzqUcogu_S_M9y4t233imIWGBClWU6fXSkFZ9sNoUOIgLPSSnvg9ARuuBy2CxcqJ1KqpEvkvE3sULR7qKV8XcfLn8eqTp8F36AYA5BiW6RiGrAcmGnz3QDeXZI-wuES4X_N-mANEOschzzSN6OyxJ34k2oI71NisJjUE3lIxSZQoKSNkzDs-2q0GRSwOrMekTuhL7n-ZtJ0"/>
+<div class="absolute bottom-2 left-2 z-20">
+<span class="bg-primary px-2 py-1 rounded text-[10px] text-on-primary font-bold">PORTO CERVO</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Bar (From User Request) -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest/95 backdrop-blur-xl border-t border-outline-variant/30 z-50">
+<div class="max-w-screen-xl mx-auto flex items-center justify-between px-margin-mobile py-lg">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-md text-label-md">Total price</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">$840</span>
+<span class="text-on-surface-variant font-body-md text-body-md">/ night</span>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container font-headline-md text-headline-md px-10 py-4 rounded-lg shadow-lg hover:shadow-primary-container/20 active:scale-95 transition-all duration-200">
+                Book Now
+            </button>
+</div>
+</footer>
+<script>
+        // Hero Slider Logic
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const slider = document.getElementById('slider');
+        const dots = document.querySelectorAll('.absolute.bottom-6.justify-center button');
+        const counter = document.querySelector('.absolute.bottom-6.right-margin-mobile');
+
+        function scrollToSlide(index) {
+            currentSlide = index;
+            slider.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                if(i === index) dot.classList.add('active-dot');
+                else dot.classList.remove('active-dot');
+            });
+
+            // Update counter
+            counter.innerText = `${index + 1} / ${totalSlides}`;
+        }
+
+        // Auto-scroll (optional, but nice for luxury feel)
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            scrollToSlide(currentSlide);
+        }, 5000);
+    </script>
+</body></html>

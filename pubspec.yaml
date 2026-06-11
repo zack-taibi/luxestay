@@ -1,0 +1,54 @@
+name: stayease
+description: StayEase — Premium Hotel Reservation App inspired by Booking.com & Airbnb
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  provider: ^6.1.2
+
+  # Database & Storage
+  sqflite: ^2.3.3+1
+  sqflite_common_ffi: ^2.3.4
+  path: ^1.9.0
+  shared_preferences: ^2.3.3
+
+  # Formatting
+  intl: ^0.19.0
+
+  # UI & Animations
+  carousel_slider: ^5.0.0
+  flutter_rating_bar: ^4.0.1
+  table_calendar: ^3.1.2
+  shimmer: ^3.0.0
+  lottie: ^3.1.2
+  google_fonts: ^6.2.1
+
+  # Images
+  cached_network_image: ^3.4.1
+
+  # Charts
+  fl_chart: ^0.69.0
+
+  # QR Code
+  qr_flutter: ^4.1.0
+
+  # Icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/animations/
